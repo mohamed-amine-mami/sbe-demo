@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sun Buy Energy, panneaux solaires (démo)</title>
+<meta name="description" content="Vente, installation et maintenance de panneaux solaires, depuis l’Ariana. Maquette de démonstration, non officielle.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b3a52">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sun Buy Energy, le soleil est gratuit">
+<meta property="og:description" content="Vente, installation et maintenance de panneaux solaires, depuis l’Ariana. Maquette de démonstration, non officielle.">
+<meta property="og:url" content="https://mohamed-amine-mami.github.io/sbe-demo/">
+<meta property="og:image" content="https://mohamed-amine-mami.github.io/sbe-demo/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&display=swap">
+<style>
+/* white canvas, mineral surfaces, petrol structure, sun reserved for actions and live data */
+:root{color-scheme:light;--ink:#0a2a3b;--soft:#4a6170;--petrol:#0b3a52;--mineral:#eef2f3;--line:#d3dde1;--sun:#fbbf1c;--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.6 Alexandria,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}img,canvas{display:block;max-width:100%}
+h1,h2{font-weight:500;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,60px);line-height:1.1}h3{font-weight:500;font-size:20px;line-height:1.3}
+[dir=rtl] :is(h1,h2,.num){letter-spacing:0}[dir=rtl] :is(h1,h2){line-height:1.35}
+.band{padding-block:clamp(72px,10vw,152px);padding-inline:max(5vw,20px)}.in{max-width:1280px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;border-radius:6px;background:var(--sun);color:var(--ink);font-weight:500;text-align:center;text-decoration:none;transition:opacity .15s var(--out),transform .15s var(--out)}
+.btn:active{transform:scale(.98)}@media(hover:hover){.btn:hover{opacity:.88}}.btn.dark{background:var(--petrol);color:#fff}
+a,button,input,summary{outline-offset:4px}:focus-visible{outline:3px solid #d97b00}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.num{font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--petrol);cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:10;color:var(--fg,var(--ink));padding-inline:max(5vw,20px)}
+.top::before{content:"";position:absolute;inset:0;background:#fff;border-bottom:1px solid var(--line);opacity:0;transition:opacity .2s var(--out);z-index:-1}
+.top.solid{color:var(--ink)}.top.solid::before{opacity:1}
+.top .in{display:flex;align-items:center;gap:32px;min-height:72px}
+.logo{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;margin-inline-end:auto}.logo b{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1}.logo span{font-size:13px;line-height:1.2}
+nav{display:flex;gap:30px}nav a{color:inherit;text-decoration:none;font-size:15px;line-height:44px}@media(hover:hover){nav a:hover{text-decoration:underline;text-underline-offset:8px}}
+.top button{min-height:44px;padding:0 4px;border:0;background:none;color:inherit;font:500 15px Alexandria,Tahoma,sans-serif;cursor:pointer}
+#burger{display:none}
+@media(max-width:860px){.top .in{gap:18px;min-height:64px}#burger{display:block}
+nav{position:absolute;inset:100% 0 auto;background:#fff;color:var(--ink);flex-direction:column;gap:0;padding:8px 20px 20px;border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .15s,transform .15s,visibility .15s}
+nav a{font-size:18px;line-height:54px;border-bottom:1px solid var(--line)}nav.open{opacity:1;visibility:visible;transform:none}}
+</style>
+<header class="top" id="top"><div class="in">
+<a class="logo" href="#accueil"><b>SBE</b><span>Sun Buy<br>Energy</span></a>
+<nav id="nav"><a href="#offre" data-ar="العرض">Offre</a><a href="#services" data-ar="خدماتنا">Services</a><a href="#estimer" data-ar="احسب حاجتك">Estimation</a><a href="#financer" data-ar="التمويل">Financement</a><a href="#contact" data-ar="اتصل بنا">Contact</a></nav>
+<button id="lang" type="button">العربية</button><button id="burger" type="button" aria-expanded="false" aria-controls="nav" data-ar="القائمة">Menu</button>
+</div></header>
+
+<style>
+#accueil{height:440vh;position:relative;background:#c4d3dc}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--fg,var(--ink));transition:color .3s}
+#cv{position:absolute;inset:0;width:100%;height:100%;transform-origin:72% 66%;will-change:transform}
+.veil{position:absolute;inset:0;background:linear-gradient(100deg,#e6eef2f2 8%,#e6eef2bf 34%,#e6eef200 60%)}[dir=rtl] :is(.veil,#flip){transform:scaleX(-1)}#flip{position:absolute;inset:0}.veil.n{background:linear-gradient(100deg,#04182bb0,#04182b00 62%)}
+.hud{position:absolute;inset:auto 0 0;color:#fff;padding:70px max(5vw,20px) 22px;background:linear-gradient(#04202f00,#04202fe0 62%)}
+.beat{position:absolute;inset-inline:max(5vw,20px);top:clamp(92px,15vh,168px);opacity:0;visibility:hidden}
+.beat>*{max-width:1280px;margin-inline:auto}.beat div{max-width:none}
+.beat:first-child{opacity:1;visibility:visible}
+h1{font-size:clamp(40px,5.5vw,84px);line-height:1.04;max-width:9.8em}.beat h2{font-size:clamp(34px,5.2vw,74px);line-height:1.06;max-width:10.5em}
+.beat p{font-size:clamp(16px,1.35vw,19px);max-width:29em;margin:20px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}.cta a:not(.btn){color:inherit;font-weight:500;line-height:44px;text-underline-offset:6px}
+.hud .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px 44px;align-items:end}
+.hud .num{display:block;font-size:clamp(24px,2.5vw,36px);line-height:1.15}.hud span{font-size:14px}[dir=rtl] #ho{text-align:right}
+.graph{position:relative;height:64px;direction:ltr}.graph svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.graph input{position:absolute;inset:auto 0 -21px;appearance:none;background:none;height:44px}
+.graph input::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--sun);border:4px solid #fff}.graph input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--sun);border:4px solid #fff}
+#say{grid-column:1/-1;font-size:14px;color:#dbe7ee;margin-top:12px}
+@media(max-width:860px){#accueil{height:400vh}.veil{background:linear-gradient(#e6eef2b8,#e6eef200 48%)}.veil.n{background:linear-gradient(#04182ba6,#04182b00 50%)}
+.beat{top:84px}h1{font-size:clamp(38px,10.6vw,60px)}.beat p{margin:14px 0 20px}.beat .cta a:not(.btn){display:none}
+.hud{padding-bottom:16px}.hud .in{grid-template-columns:auto auto auto;justify-content:space-between;align-items:start;gap:6px 14px}.graph{grid-column:1/-1;order:9;height:44px}#say{order:10;margin-top:14px;min-height:3.2em}.hud .num{font-size:23px}.hud span{font-size:13px;display:block;line-height:1.3}}
+@media(max-height:640px){.beat{top:76px}h1,.beat h2{font-size:clamp(30px,4.6vw,48px)}}
+</style>
+<section id="accueil"><div class="stage">
+<div id="flip"><canvas id="cv" role="img" aria-label="Villa tunisienne avec panneaux solaires sur le toit, du lever du soleil à la nuit"></canvas></div><div class="veil" id="veil"></div>
+<div id="beats">
+<div class="beat"><div><h1 data-ar="الشمس بلاش، والفاتورة علاش؟">Le soleil est gratuit. Pourquoi payer la facture ?</h1><p data-ar="بيع وتركيب وصيانة الألواح الشمسية، من أريانة.">Vente, installation et maintenance de panneaux solaires, depuis l’Ariana.</p><div class="cta"><a class="btn wa" href="https://wa.me/21625624324" data-ar="اطلب دراسة مجانية">Demander une étude gratuite</a><a href="tel:+21625624324"><bdi dir="ltr">25 624 324</bdi></a></div></div></div>
+<div class="beat"><div><h2 data-ar="في القايلة، سطحك يخدم عليك">À midi, votre toit travaille pour vous</h2><p data-ar="الألواح تغذّي الدار، والفائض يمشي لشبكة الستاغ.">Les panneaux alimentent la maison. Ce que vous n’utilisez pas part vers le réseau STEG.</p></div></div>
+<div class="beat"><div><h2 data-ar="العشيّة، الشمس تخلّص آخر كيلوواط">Le soir, chaque rayon compte encore</h2><p data-ar="الإنتاج ينقص بالشوية، والشبكة أو البطاريات تكمّل.">La production baisse doucement, le réseau ou les batteries complètent.</p></div></div>
+<div class="beat"><div><h2 data-ar="في الليل، شمس النهار مازالت معاك">La nuit, vous vivez sur le soleil du jour</h2><p data-ar="مع البطاريات، تستعمل الطاقة اللي خزّنتها في النهار.">Avec des batteries, vous utilisez l’énergie stockée pendant la journée.</p></div></div>
+</div>
+<div class="hud"><div class="in">
+<p><b class="num" id="ho" dir="ltr">07:00</b><span data-ar="الساعة">heure</span></p>
+<div class="graph"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path id="ar" fill="#fbbf1c40"/><path id="ln" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/><path id="dn" fill="none" stroke="#fbbf1c" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><input id="hour" type="range" min="7" max="20.8" step=".1" value="7" aria-label="Heure de la journée"></div>
+<p><b class="num" id="rp"></b><span data-ar="إنتاج الألواح">produits par le toit</span></p><p><b class="num" id="rc"></b><span data-ar="استهلاك الدار">utilisés à la maison</span></p>
+<p id="say" data-ar="مثال توضيحي: 8 ألواح 500 واط (<bdi dir='ltr'>4 kWc</bdi>)، يوم صيفي مشمس. صورة افتراضية، نموذج غير رسمي.">Exemple illustratif : 8 panneaux de 500 W (4 kWc), journée d’été ensoleillée. Image de synthèse, maquette non officielle.</p>
+</div></div>
+</div></section>
+
+<style>
+#offre .in{display:grid;gap:44px 80px}#offre figure{margin-inline:calc(-1*max(5vw,20px))}#offre img{width:100%;height:100%;object-fit:cover;aspect-ratio:1.25}
+#offre h2+p{color:var(--soft);max-width:32em;margin:22px 0 34px;font-size:18px}
+.split{display:grid;grid-template-columns:3fr 1fr;gap:4px;margin-bottom:36px}.split div{padding:16px 0 0;border-top:14px solid var(--petrol)}.split div+div{border-color:var(--sun)}.split .num{font-size:clamp(21px,2vw,26px);display:block;line-height:1.2}.split span{font-size:14px;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;border-top:1px solid var(--line);padding-top:32px}.facts div{display:flex;flex-direction:column;gap:4px}.facts dt{font-weight:500;font-size:clamp(20px,2vw,26px);line-height:1.25}.facts dd{color:var(--soft);font-size:15px}
+@media(min-width:900px){#offre .in{grid-template-columns:1.12fr 1fr;align-items:center}#offre figure{margin-inline:calc(-1*max(5vw,(100vw - 1280px)/2)) 0}#offre img{aspect-ratio:1/1.04}.facts{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section id="offre" class="band"><div class="in">
+<figure><img src="img/macro.webp" width="1600" height="1100" loading="lazy" alt="Panneaux solaires sur un toit au soleil de fin d’après-midi"></figure>
+<div><h2 data-ar="4 kWc بسعر 3 kWc">4 kWc au prix de 3 kWc</h2><p data-ar="عرض آخر السنة. اتصل بنا لمعرفة الشروط ومدّة العرض.">Offre de fin d’année. Contactez-nous pour connaître les conditions et la durée de validité.</p>
+<div class="split"><div><b class="num"><bdi>3 kWc</bdi></b><span data-ar="تخلّصهم">que vous payez</span></div><div><b class="num"><bdi>+1 kWc</bdi></b><span data-ar="هدية">offert</span></div></div>
+<a class="btn dark wa" href="https://wa.me/21625624324" data-ar="استفد من العرض">Profiter de l’offre</a></div>
+<dl class="facts"><div><dt data-ar="0 تسبقة">0 avance</dt><dd data-ar="تبدأ مشروعك بدون دفع مسبق">Vous démarrez sans acompte</dd></div><div><dt data-ar="ضمان 30 سنة">Garantie 30 ans</dt><dd data-ar="تفاصيلها في عرض السعر">Détaillée dans votre devis</dd></div><div><dt data-ar="دراسة مجانية">Étude gratuite</dt><dd data-ar="على حساب استهلاكك الحقيقي">Calée sur votre consommation</dd></div><div><dt data-ar="ألواح Bifacial">Panneaux bifaciaux</dt><dd data-ar="تنتج من الوجهين">Ils produisent des deux côtés</dd></div></dl>
+</div></section>
+
+<style>
+#services{background:var(--mineral)}#services .grid{display:grid;gap:36px 80px;margin-top:clamp(36px,5vw,72px)}
+.pics{order:-1;position:relative;aspect-ratio:1;overflow:hidden;background:var(--line)}.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s var(--out)}.pics img.on{opacity:1}
+.svc{border-top:1px solid #b9c7cd}.svc li{border-bottom:1px solid #b9c7cd}.svc button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:84px;padding:16px 0;border:0;background:none;color:var(--soft);font:500 clamp(26px,3.2vw,42px)/1.2 Alexandria,Tahoma,sans-serif;text-align:start;cursor:pointer;transition:color .15s}
+.svc button::after{content:"+";font-weight:400;font-size:30px}.svc [aria-expanded=true]{color:var(--ink)}.svc [aria-expanded=true]::after{content:"−"}
+.svc p{padding-bottom:28px;max-width:34em;font-size:17px;animation:fade .2s var(--out)}@keyframes fade{from{opacity:0}}
+@media(min-width:900px){#services .grid{grid-template-columns:1fr 1fr;align-items:start}.pics{order:0}.pics{aspect-ratio:1/.96}}
+</style>
+<section id="services" class="band"><div class="in"><h2 data-ar="فريق واحد، من الدراسة حتى الصيانة">Une seule équipe, de l’étude à l’entretien</h2>
+<div class="grid"><ul class="svc">
+<li><button type="button" aria-expanded="true" data-ar="التركيب">Installation</button><p data-ar="تركيب احترافي على السطح: الهيكل، الألواح، العاكس والتوصيل الكهربائي.">Pose professionnelle sur votre toit : structure, panneaux, onduleur et raccordement électrique.</p></li>
+<li><button type="button" aria-expanded="false" data-ar="البيع">Vente</button><p hidden data-ar="ألواح مطابقة للمواصفات العالمية، عاكسات وبطاريات، مختارة حسب حاجتك.">Panneaux conformes aux normes internationales, onduleurs et batteries, choisis selon votre besoin.</p></li>
+<li><button type="button" aria-expanded="false" data-ar="الصيانة">Maintenance</button><p hidden data-ar="تنظيف، مراقبة وإصلاح، لأن الغبار أو عطلا بسيطا ينقص من إنتاجك.">Nettoyage, contrôle et dépannage : la poussière ou un défaut non détecté réduisent votre production.</p></li></ul>
+<div class="pics"><img class="on" src="img/roof.webp" alt="Huit panneaux posés sur un toit-terrasse, vus du ciel"><img src="img/battery.webp" loading="lazy" alt="Onduleur et batterie fixés au mur d’une maison, le soir"><img src="img/detail.webp" loading="lazy" alt="Surface d’un panneau solaire vue de près"></div></div>
+</div></section>
+
+<style>
+#estimer .in{display:grid;gap:48px 96px}#estimer h2+p{margin:20px 0 40px;color:var(--soft);font-size:18px;max-width:30em}
+#estimer label{display:flex;justify-content:space-between;gap:16px;align-items:baseline}#estimer output{font-size:26px;white-space:nowrap}
+.big{font-variant-numeric:normal;font-size:clamp(76px,12.5vw,184px);line-height:1}.big small{font-size:.32em;letter-spacing:-.01em}
+#arr{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px;margin:28px 0 20px;min-height:76px}
+#arr i{aspect-ratio:.5;background:linear-gradient(#ffffff38 0 0) 50%/1px 100% no-repeat,linear-gradient(#ffffff38 0 0) 50%/100% 1px no-repeat,linear-gradient(155deg,#2b6a96,#0b2c45 60%);border:1px solid #9fb4bf;animation:fade .2s var(--out)}
+#estimer .btn{margin-top:28px}#estimer .fine{font-size:14px;color:var(--soft);margin-top:18px;max-width:40em}
+@media(min-width:900px){#estimer .in{grid-template-columns:1fr 1.25fr;align-items:center}}@media(max-width:600px){#estimer .btn{width:100%}}
+</style>
+<section id="estimer" class="band"><div class="in">
+<div><h2 data-ar="قدّاش من لوحة تلزمك؟">Combien de panneaux vous faut-il ?</h2><p data-ar="خذ فاتورة الستاغ وحرّك المؤشّر.">Prenez votre facture STEG et déplacez le curseur.</p><label for="kwh"><span data-ar="الاستهلاك على شهرين">Consommation sur 2 mois</span><output id="ko" class="num" dir="ltr"></output></label><input id="kwh" type="range" min="100" max="1600" step="20" value="600"></div>
+<div><p class="num big" dir="ltr" id="bigp"><span id="kw"></span> <small>kWc</small></p><div id="arr" aria-hidden="true"></div><p id="kt" aria-live="polite"></p><a id="kwa" class="btn" href="https://wa.me/21625624324" data-ar="أرسل هذا التقدير عبر واتساب">Envoyer cette estimation sur WhatsApp</a><p class="fine" data-ar="تقدير أولي: حوالي 1600 kWh في السنة لكل kWc، وألواح 500 واط. الدراسة المجانية تحدّد القدرة النهائية.">Ordre de grandeur : environ 1 600 kWh par an et par kWc, panneaux de 500 W. L’étude gratuite fixe la puissance définitive.</p></div>
+</div></section>
+
+<style>
+#etapes{padding-top:0}#etapes ol{display:grid;margin-top:clamp(36px,5vw,72px);counter-reset:s}#etapes li{counter-increment:s;border-top:1px solid var(--line);padding:22px 0 30px;padding-inline-start:64px;position:relative}
+#etapes li::before{content:counter(s);position:absolute;inset-inline-start:0;top:12px;font-size:34px;font-weight:500;color:var(--petrol)}#etapes li p{color:var(--soft);margin-top:6px}
+@media(min-width:900px){#etapes ol{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}#etapes li{padding:84px 0 0;border-top:2px solid var(--petrol)}#etapes li::before{top:16px;font-size:44px;line-height:1.2}}
+</style>
+<section id="etapes" class="band"><div class="in"><h2 data-ar="من الفاتورة إلى أول كيلوواط">De la facture au premier kilowatt</h2><ol>
+<li><h3 data-ar="تبعثلنا فاتورتك">Vous envoyez votre facture</h3><p data-ar="صورة على واتساب تكفي.">Une photo sur WhatsApp suffit.</p></li><li><h3 data-ar="ندرسو سطحك">Nous étudions votre toit</h3><p data-ar="المساحة، الاتجاه، الظل والاستهلاك.">Surface, orientation, ombres et consommation.</p></li><li><h3 data-ar="نركّبو">Nous installons</h3><p data-ar="الهيكل، الألواح، العاكس، ثم ملف الربط بالستاغ.">Structure, panneaux, onduleur, puis dossier de raccordement STEG.</p></li><li><h3 data-ar="نتابعو الإنتاج">Nous assurons le suivi</h3><p data-ar="صيانة وتدخّل عند الحاجة.">Entretien et intervention en cas de besoin.</p></li></ol></div></section>
+
+<style>
+#financer{background:var(--petrol);color:#fff}#financer .in{display:grid;gap:52px 96px}#financer h2+p{margin-top:24px;max-width:34em;color:#d5e3ea;font-size:17px}
+#financer dl div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid #35627a}#financer dt{font-size:clamp(34px,5vw,64px);line-height:1.15}#financer dd{color:#d5e3ea}
+#financer .src{font-size:14px;margin-top:20px;color:#d5e3ea}#financer a{color:#fff;text-underline-offset:5px}
+@media(min-width:900px){#financer .in{grid-template-columns:1fr 1.15fr;align-items:center}}
+</style>
+<section id="financer" class="band"><div class="in">
+<div><h2 data-ar="تخلّص الشمس على فاتورة الستاغ">Remboursez sur votre facture STEG</h2><p data-ar="برنامج PROSOL ELEC الاقتصادي موجّه للعائلات التي تستهلك بين 1200 و1800 kWh في السنة. نتثبّتو معاك من الشروط أثناء الدراسة المجانية.">Le programme public PROSOL ELEC Économique s’adresse aux ménages qui consomment entre 1 200 et 1 800 kWh par an. Nous vérifions avec vous si vous y avez droit pendant l’étude gratuite.</p></div>
+<div><dl><div><dt class="num" data-ar="1500 دينار">1 500 DT</dt><dd data-ar="منحة لكل تركيبة">de subvention par installation</dd></div><div><dt class="num">3 %</dt><dd data-ar="نسبة الفائدة المعلنة للقرض">de taux d’intérêt annoncé pour le crédit</dd></div><div><dt class="num" data-ar="10 سنوات">10 ans</dt><dd data-ar="مدّة السداد">pour rembourser</dd></div></dl>
+<p class="src"><span data-ar="معلومات البرنامج العمومي، المصدر:">Informations du programme public, source :</span> <a href="https://www.webmanagercenter.com/2026/08/04/570987/transition-energetique-quel-bilan-pour-les-chauffe-eau-solaires-et-prosol-elec/">Webmanagercenter, août 2026</a></p></div>
+</div></section>
+
+<style>
+#faq .in{display:grid;gap:36px 96px}details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}summary{display:flex;justify-content:space-between;gap:16px;align-items:center;cursor:pointer;font-weight:500;font-size:clamp(18px,1.7vw,22px);line-height:1.35;padding:22px 0;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-weight:400;font-size:28px;line-height:1}[open]>summary::after{content:"−"}details p{padding-bottom:26px;color:var(--soft);max-width:42em;animation:fade .2s var(--out)}
+@media(min-width:900px){#faq .in{grid-template-columns:1fr 1.7fr}}
+</style>
+<section id="faq" class="band"><div class="in"><h2 data-ar="أسئلة شائعة">Questions fréquentes</h2><div>
+<details open><summary><span data-ar="وفي الليل؟">Et la nuit ?</span></summary><p data-ar="بدون بطاريات، تستعمل كهرباء الستاغ، والفائض اللي تنتجو في النهار يتحسب في فاتورتك. مع البطاريات، تستعمل الطاقة المخزّنة في النهار.">Sans batterie, vous utilisez le réseau STEG, et le surplus injecté en journée est déduit de votre consommation. Avec des batteries, vous utilisez l’énergie stockée pendant la journée.</p></details>
+<details><summary><span data-ar="وإذا انقطع الضوء؟">Et en cas de coupure de courant ?</span></summary><p data-ar="التركيبة المرتبطة بالشبكة فقط تتوقّف وقت انقطاع الكهرباء، لأسباب تتعلّق بالسلامة. باش تواصل، يلزم عاكس هجين وبطاريات.">Une installation uniquement raccordée au réseau s’arrête pendant une coupure, par sécurité. Pour rester alimenté, il faut un onduleur hybride et des batteries.</p></details>
+<details><summary><span data-ar="شنوّا معناها لوحة Bifacial؟">Qu’est-ce qu’un panneau bifacial ?</span></summary><p data-ar="لوحة تنتج من الوجهين: من الأمام بضوء الشمس، ومن الخلف بالضوء المنعكس على السطح. السطح الأبيض يعاون.">Il produit par l’avant avec la lumière directe et par l’arrière avec la lumière réfléchie par le toit. Une terrasse blanche améliore ce gain.</p></details>
+<details><summary><span data-ar="شنوّا يلزم من صيانة؟">Quel entretien faut-il prévoir ?</span></summary><p data-ar="تنظيف منتظم للغبار، ومراقبة الأسلاك والهيكل والعاكس.">Un nettoyage régulier de la poussière et un contrôle du câblage, de la structure et de l’onduleur.</p></details>
+</div></div></section>
+
+<style>
+#contact{position:relative;color:#fff;background:#04202f;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden}#contact picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#contact::after{content:"";position:absolute;inset:0;background:linear-gradient(#04182b4d,#04182b1a 30%,#04182bb8 72%,#04182b)}#contact .in{position:relative;z-index:1;width:100%;display:grid;gap:40px 80px}#contact h2{font-size:clamp(38px,6vw,84px);line-height:1.06;max-width:10em}[dir=rtl] #contact h2{line-height:1.3}
+#contact .btn{margin-top:32px}#contact dl{display:grid;gap:18px}#contact dt{font-size:14px;color:#d5e3ea}#contact dd{font-weight:500;font-size:19px;overflow-wrap:anywhere}#contact dd a{color:inherit;text-decoration:none;line-height:32px}
+footer{background:#04182b;color:#c9d8e0;padding:28px max(5vw,20px) 32px;font-size:14px}footer .in{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}footer a{color:#fff}
+#bar{position:fixed;inset:auto 0 0;z-index:9;display:none;grid-template-columns:1fr auto;gap:10px;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transform:translateY(100%);visibility:hidden;transition:transform .2s var(--out),visibility .2s}#bar.on{transform:none;visibility:visible}#bar a{min-height:50px}#bar a+a{background:none;border:1px solid var(--petrol);padding:12px 20px}
+@media(min-width:900px){#contact .in{grid-template-columns:1.7fr 1fr;align-items:end}}@media(max-width:860px){#bar{display:grid}footer{padding-bottom:100px}}
+</style>
+<section id="contact" class="band"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/p11.webp"><img src="img/l11.webp" loading="lazy" alt="La villa éclairée à la tombée de la nuit"></picture><div class="in">
+<div><h2 data-ar="ابعث فاتورتك، والباقي علينا">Envoyez votre facture, on s’occupe du reste</h2><a class="btn wa" href="https://wa.me/21625624324" data-ar="تواصل عبر واتساب">Écrire sur WhatsApp</a></div>
+<dl><div><dt data-ar="الهاتف وواتساب">Téléphone et WhatsApp</dt><dd><a href="tel:+21625624324"><bdi dir="ltr">+216 25 624 324</bdi></a></dd></div><div><dt data-ar="البريد الإلكتروني">E-mail</dt><dd><a href="mailto:pro.courtageenergie@gmail.com">pro.courtageenergie@gmail.com</a></dd></div><div><dt data-ar="العنوان">Adresse</dt><dd data-ar="الحبيب بورقيبة، أريانة">Habib Bourguiba, Ariana</dd></div></dl>
+</div></section>
+<footer><div class="in"><span data-ar="نموذج تجريبي: مقترح موقع لشركة Sun Buy Energy، وليس الموقع الرسمي. الصور افتراضية.">Maquette de démonstration proposée à Sun Buy Energy, non officielle. Images de synthèse.</span><a href="https://www.facebook.com/people/Sun-Buy-Energy/61582871006925/">Facebook</a></div></footer>
+<div id="bar"><a class="btn wa" href="https://wa.me/21625624324" data-ar="دراسة مجانية">Étude gratuite</a><a class="btn" href="tel:+21625624324" data-ar="اتصل">Appeler</a></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),H=document.documentElement,S={k:600,ar:0},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const T=(f,a)=>S.ar?a:f,num=(n,d=1)=>n.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}),wa=m=>'https://wa.me/21625624324?text='+encodeURIComponent(m);
+/* --- the day: 12 rendered hours, cross-faded by scroll --- */
+const HR=[5.7,6.5,8,10,12.5,15,17,18.4,19.1,19.7,20.2,20.8],MAP=[[0,7],[.1,7.6],[.3,12.2],[.42,13],[.62,18.8],[.74,19.3],[.92,20.8],[1,20.8]];
+const lerp=(M,x,a,b)=>{for(let i=1;i<M.length;i++)if(x<=M[i][a]){const p=M[i-1],q=M[i];return p[b]+(q[b]-p[b])*((x-p[a])/((q[a]-p[a])||1))}return M[M.length-1][b]};
+const cv=$('cv'),cx=cv.getContext('2d'),day=$('accueil'),beats=[...$('beats').children],sets={};
+let set,cur=5.7,goal=7,pcur=0,pgoal=0,run=0,intro=!calm;
+function load(k){if(sets[k])return sets[k];const a=sets[k]=[];const get=i=>new Promise(r=>{const m=new Image;m.onload=()=>{a[i]=m;tick();r()};m.onerror=r;m.src=`img/${k}${i}.webp`});
+ get(1).then(()=>Promise.all([0,2].map(get))).then(()=>Promise.all([4,8,11].map(get))).then(()=>Promise.all([3,5,6,7,9,10].map(get)));return a}
+function size(){const r=cv.parentElement.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.75);cv.width=r.width*d;cv.height=r.height*d;set=load(r.width<r.height?'p':'l');scroll();draw()}
+function paint(m,al){const W=cv.width,Hh=cv.height,s=Math.max(W/m.naturalWidth,Hh/m.naturalHeight),p=m.naturalWidth<m.naturalHeight,w=m.naturalWidth*s,h=m.naturalHeight*s;cx.globalAlpha=al;cx.drawImage(m,(W-w)*(p?.5:.8),(Hh-h)*(p?.42:.7),w,h)}
+function draw(){
+ let lo=-1,hi=-1;HR.forEach((h,i)=>{if(set[i]){if(h<=cur)lo=i;else if(hi<0)hi=i}});if(lo<0)lo=hi;if(lo<0)return;
+ paint(set[lo],1);if(hi>=0&&hi!==lo)paint(set[hi],Math.min(1,Math.max(0,(cur-HR[lo])/(HR[hi]-HR[lo]))));
+ if(!calm)cv.style.transform=`scale(${1+.1*Math.sin(Math.PI*Math.min(1,pcur*1.25))})`;
+ const n=cur>19.85;$('veil').classList.toggle('n',n);H.style.setProperty('--fg',n?'#fff':'#0a2a3b');hud();
+}
+const prod=t=>t>5.5&&t<19.7?3.4*Math.sin(Math.PI*(t-5.5)/14.2)**1.3:0,use=t=>.5+.7*Math.exp(-((t-7.5)**2)/2)+.5*Math.exp(-((t-13)**2)/4)+1.3*Math.exp(-((t-20.5)**2)/5);
+const X=t=>(t-7)/13.8*1000,line=(a,b)=>{let d='';for(let t=a;t<=b+.001;t+=.1)d+=(d?'L':'M')+X(t).toFixed(1)+' '+(100-prod(t)/3.4*92).toFixed(1);return d};
+$('ln').setAttribute('d',line(7,20.8));
+function hud(){const t=Math.min(20.8,Math.max(5.7,cur)),v=Math.max(7,t),m=Math.round(t*12)*5;$('ho').textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+ $('rp').innerHTML=`<bdi dir="ltr">${num(prod(t))} kW</bdi>`;$('rc').innerHTML=`<bdi dir="ltr">${num(use(t))} kW</bdi>`;const d=line(7,v);$('dn').setAttribute('d',d);$('ar').setAttribute('d',d+`L${X(v)} 100L0 100Z`);if(document.activeElement!==$('hour')||!drag)$('hour').value=v}
+function tick(){if(!run)run=requestAnimationFrame(step)}
+let last=0;function step(now){const dt=Math.min(50,now-last||16);last=now;run=0;
+ if(intro&&pgoal<.01){if(set&&set[0]&&set[1]&&set[2]){cur=Math.min(7,cur+dt*.0007);if(cur>=7)intro=false}else{draw();return}}
+ else{intro=false;const k=calm?1:1-Math.exp(-dt/110);cur+=(goal-cur)*k;pcur+=(pgoal-pcur)*k}
+ draw();if(intro||Math.abs(goal-cur)>.004||Math.abs(pgoal-pcur)>.0005)tick();else last=0}
+const Z=[[-1,.17],[.25,.45],[.55,.74],[.84,2]];
+function scroll(){const r=day.getBoundingClientRect(),L=r.height-innerHeight;pgoal=Math.min(1,Math.max(0,-r.top/L));goal=lerp(MAP,pgoal,0,1);
+ beats.forEach((b,i)=>{const[a,z]=Z[i],o=Math.max(0,Math.min(1,(pgoal-a)/.05+1,(z-pgoal)/.05+1));b.style.opacity=o;b.style.visibility=o>.02?'visible':'hidden';b.style.transform=calm?'':`translateY(${pgoal<a?(1-o)*24:(o-1)*24}px)`});
+ const past=r.bottom<80;$('top').classList.toggle('solid',past);$('bar').classList.toggle('on',past&&$('contact').getBoundingClientRect().top>innerHeight*.6);tick()}
+let drag=0;$('hour').oninput=e=>{drag=1;const p=lerp(MAP,+e.target.value,1,0);scrollTo(0,day.offsetTop+p*(day.offsetHeight-innerHeight))};$('hour').onchange=()=>drag=0;
+addEventListener('scroll',scroll,{passive:true});addEventListener('resize',size);
+/* --- menu, services --- */
+const menu=o=>{$('nav').classList.toggle('open',o);$('burger').setAttribute('aria-expanded',o);if(innerWidth<=860&&day.getBoundingClientRect().bottom>=80)$('top').classList.toggle('solid',o)};
+$('burger').onclick=()=>menu(!$('nav').classList.contains('open'));$('nav').onclick=e=>e.target.closest('a')&&menu(false);addEventListener('keydown',e=>e.key==='Escape'&&menu(false));
+const sb=[...document.querySelectorAll('.svc button')],pics=[...document.querySelectorAll('.pics img')];
+sb.forEach((b,i)=>b.onclick=()=>sb.forEach((c,j)=>{c.setAttribute('aria-expanded',i===j);c.nextElementSibling.hidden=i!==j;pics[j].classList.toggle('on',i===j)}));
+/* --- estimator --- */
+function est(){const y=S.k*6,kw=Math.max(.5,Math.ceil(y/1600*2)/2),n=kw*2,ks=num(kw,kw%1?1:0),A=$('arr');
+ $('ko').textContent=num(S.k,0)+' kWh';$('kw').textContent=ks;while(A.children.length>n)A.lastChild.remove();while(A.children.length<n)A.append(document.createElement('i'));
+ $('kt').textContent=T(`${n} panneau${n>1?'x':''} pour couvrir environ ${num(y,0)} kWh par an.`,`عدد الألواح: ${n}، لتغطية حوالي ${num(y,0)} kWh في السنة.`);
+ $('kwa').href=wa(T(`Bonjour SBE, je consomme environ ${S.k} kWh sur 2 mois. Le site estime ${ks} kWc (${n} panneaux). Je souhaite une étude gratuite.`,`السلام عليكم SBE، نستهلك حوالي ${S.k} kWh على شهرين. الموقع يقدّر ${ks} kWc (عدد الألواح: ${n}). نحب دراسة مجانية.`))}
+$('kwh').oninput=e=>{S.k=+e.target.value;est()};
+function lang(){H.lang=S.ar?'ar':'fr';H.dir=S.ar?'rtl':'ltr';document.querySelectorAll('[data-ar]').forEach(e=>{e.dataset.fr??=e.innerHTML;e.innerHTML=S.ar?e.dataset.ar:e.dataset.fr});$('lang').textContent=S.ar?'Français':'العربية';
+ document.querySelectorAll('.wa').forEach(e=>e.href=wa(T('Bonjour SBE, je souhaite une étude gratuite pour une installation solaire.','السلام عليكم SBE، نحب دراسة مجانية لتركيب الطاقة الشمسية.')))}
+$('lang').onclick=()=>{S.ar=S.ar?0:1;lang();est()};
+const all=()=>{$('kwh').value=S.k;lang();est()};all();if(calm)cur=7;size();
+}
+</script>
+</body>
+</html>
